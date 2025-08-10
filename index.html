@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Imperial+Script&display=swap" rel="stylesheet">
+  <title>Flags of the World</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+
+    body {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    body {
+      background-color: #e3ccca;
+      font-weight: 400;
+      font-style: normal;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .Row {
+      display: flex;
+      gap: 50px;
+      margin-bottom: 50px;
+      margin-left: 250px;
+    }
+
+    .flags {
+      width: 300px;
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .flags img {
+      width: 300px;
+      height: 200px;
+      object-fit: cover;
+      margin-top: 0;
+      border: none; 
+      display: block; 
+    }
+
+    .flags button {
+      margin-top: 40px;
+      width: 100px;
+      background-color: #f7f7f7;
+    }
+
+    .flags button:hover {
+      background-color: lightgray;
+    }
+
+    .flags:hover .Front {
+      transform: rotateY(-180deg);
+    }
+
+    .flags:hover .Back {
+      transform: rotateY(0deg);
+    }
+
+    .Back, .Front {
+      position: absolute;
+      backface-visibility: hidden;
+    }
+
+    .flags .Back {
+      transform: rotateY(-180deg);
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Flags of the World</h1>
+
+  <div class = "Row">
+    <div class = "flags" id = "flag1">
+      <div class = "Front">
+        <img src = "data:image/png;base64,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">
+      </div>
+      <div class = "Back">
+        <p>Name:Canada</p>
+        <p>Capital:Ottawa</p>
+        <p>Population:40.1 Mil</p>
+        <p>Gdp:2.142 trillion USD</p>
+      </div>
+    </div>
+
+
+    <div class = "flags" id = "flag2">
+      <div class = "Front">
+        <img src = "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Flag_of_the_United_States_%28Web_Colors%29.svg/1200px-Flag_of_the_United_States_%28Web_Colors%29.svg.png">
+      </div>
+      <div class = "Back">
+        <p>Name:United States Of America</p>
+        <p>Capital:Washington D.C</p>
+        <p>Population:340.1 Mil</p>
+        <p>Gdp:27.72 trillion USD</p>
+      </div>
+    </div>
+
+
+    <div class = "flags" id = "flag3">
+      <div class = "Front">
+        <img src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARMAAAC3CAMAAAAGjUrGAAAAkFBMVEXjChf////iAAD0trjjABHjAA/jAAvjBBTiAAb0srT++fn+9/j85+jrbXH74OH63d7mNTz4z9HwmZz3yszvi47yo6XmPEL97u/51dbkEx7sdHjlIivoUVfmMTjuhon75eblJzDvkZTpW1/qY2f2w8XypqnnRUv2xMb1vL7te3/raW7nQ0noTFLkEh3wl5rpV1z5j8JlAAAES0lEQVR4nO3d6XqiMBQGYDlGgmvdLaLWunR16v3f3QRsrS0nVjQKhO/9N+3z2Hgmy8lCKJUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOBWpHBdz3MrMu2CZIKgyPxpsVxM2jL6RyXtQqUojEAwHvQazrfRfXX2rn4u0i5cKjyiZnnkcGqdfkBUtIakqsjbMxuPL61HQW7axbwhQaVB/WhEIqsNeWkX9UYk+dW/AxK53xajrhCtT4xIFJWh/f2KoNdagpAoVaK0C31d5N8ni4hSX1pdVWh8ShBqoZ9Vxdo0TlD5jxrRGYzfg11m6w/fPlZf6UsjsLT9uO7dsYC0umH+Sq6IGoqUFS9Mc2ed3W8nVgaFAj5p3TWX9ZS4YVdNh0Q/yv3HFgaFpvrxZjQ7MvFTKe8i7Jhn1gWF2vo6MvtrbuPRQtWVvmVBcQNtLSmfkn941HecV6uCIkjXl9S3JyYfFNw5C5uCQroRp3d6klqhgdO2Z/ZDujnfIFGGSs26Z0tGS01NSJIOJTRZWdJ6hK8JSTPxF6TN2I4VFerwITlnGPHavvkC3p5u3vd4VjOwoj+RxGcmZUt6hnOoEZTzYGRNxM1ltRH/+JYzN7EiQms/j0HRpCZm5i700slhC5QeG5KWma9C5TzOlqnLxuTJTI4ertvlL93n537Phv5zw5g08raA7S3ZatI2tOQcre/mbVCnFy4kPVPfYrfmnXyKkCZNvrY11QV87gP4v6udyPA2Gd90RsYK/BmTux8fWCGad9eZDQqfnHRNx8QZ7D9RBWTabTlOdudF1OBiMjW2qbffQ9vt/rhEw0H0J7eZrSaSuJA0zJV3H5O6J1RANuvR73qTOXx3Ur1CTNRQNqnuUyFDWfJV0AcXE4Mbegf7z4fHnmLjUIbw2Ym57qTE78lneheV3cGomSuxZMe1lyyHpETcOT5TjT08XNt8iH/+KNvzH3bYMZLYq4CI1x738c4w0/NkyS6xXT7sqMxdzjR7AVnfaBdTrtAX5g4qIEFffybO2PTySipDrtQXZfaS5o/HDjvVs75oXXk3HRPpr44ExMnBaQzUkzj0J3EYdxjIT+KQx8ZhvhOHeXEc1k/i+HU2g3tUOVxnw3osg5hxwdzOaC7X7bG/w8A+YJxuv9jUGdc87hfjXAED508YOKcUh/NscTj3yNBcTlDk87H6c9QmqnxOz1Hrztub6RqzviStgecyGHh+h4HnvOLwPCDD3HOjW1ueGzX5fHHuEnk97XPoncI+h477Cji414Jh4P6TPE73jrvknpxl2B3ZF5Lz71OS9t6npPoUL9m9W2T/vVuJ72drft/P9mDr/Wwl3OPHwn2PDNwLysH9sYwk9wxPinHPcOn0+6ifChOREO4tZx27375XxPvtI/v3IByMROF7EIaFfQ/CzuH7MjZTUfj3ZXyL3qvi4r0qAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC2+A8wJj1Fqfr12AAAAABJRU5ErkJggg==">
+      </div>
+      <div class = "Back">
+        <p>Name:Türkiye</p>
+        <p>Capital:Ankra</p>
+        <p>Population:85.52 mill</p>
+        <p>Gdp:1.323 trillion USD</p>
+      </div>
+    </div>
+  </div>
+
+  <div class = "Row">
+    <div class = "flags" id = "flag4">
+      <div class = "Front">
+        <img src = "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Flag_of_Mexico.svg/1200px-Flag_of_Mexico.svg.png">
+      </div>
+      <div class = "Back">
+        <p>Name:Mexico</p>
+        <p>Capital:Mexico City</p>
+        <p>Population:130.9 Mil</p>
+        <p>Gdp:1.853 trillion USD</p>
+      </div>
+    </div>
+
+
+    <div class = "flags" id = "flag5">
+      <div class = "Front">
+        <img src = "data:image/png;base64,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">
+      </div>
+      <div class = "Back">
+        <p>Name:Egypt</p>
+        <p>Capital:Cairo</p>
+        <p>Population:116.5 million</p>
+        <p>Gdp:389.1 billion USD</p>
+      </div>
+    </div>
+
+
+    <div class = "flags" id = "flag6">
+      <div class = "Front">
+        <img src = "data:image/png;base64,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">
+      </div>
+      <div class = "Back">
+        <p>Name:Argentina</p>
+        <p>Capital:Buenos Aires</p>
+        <p>Population:45.7 million</p>
+        <p>Gdp:633.3 billion USD </p>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    var flag1 = document.getElementById ("flag1");
+    var flag2 = document.getElementById ("flag2");
+    var flag3 = document.getElementById ("flag3");
+    var flag4 = document.getElementById ("flag4");
+    var flag5 = document.getElementById ("flag5");
+    var flag6 = document.getElementById ("flag6");
+  
+    flag1.addEventListener ("mouseenter", () => {
+      var image = flag1.querySelector (".Front img");
+      document.body.style.backgroundImage = `url(${image.src})`;
+      document.body.style.backgroundSize = "cover";
+      document.body.style.backgroundPosition = "center";
+      document.body.style.backgroundRepeat = "no-repeat";
+    });
+    flag1.addEventListener ("mouseleave", () => {
+      document.body.style.backgroundImage = '';
+      document.body.style.backgroundColor = "#e3ccca";
+    });
+
+    flag2.addEventListener ("mouseenter", () => {
+      var image = flag2.querySelector (".Front img");
+      document.body.style.backgroundImage = `url(${image.src})`;
+      document.body.style.backgroundSize = "cover";
+      document.body.style.backgroundPosition = "center";
+      document.body.style.backgroundRepeat = "no-repeat";
+    });
+    flag2.addEventListener ("mouseleave", () => {
+      document.body.style.backgroundImage = '';
+      document.body.style.backgroundColor = "#e3ccca";
+    });
+
+    flag3.addEventListener ("mouseenter", () => {
+      var image = flag3.querySelector (".Front img");
+      document.body.style.backgroundImage = `url(${image.src})`;
+      document.body.style.backgroundSize = "cover";
+      document.body.style.backgroundPosition = "center";
+      document.body.style.backgroundRepeat = "no-repeat";
+    });
+    flag3.addEventListener ("mouseleave", () => {
+      document.body.style.backgroundImage = '';
+      document.body.style.backgroundColor = "#e3ccca";
+    });
+
+    flag4.addEventListener ("mouseenter", () => {
+      var image = flag4.querySelector (".Front img");
+      document.body.style.backgroundImage = `url(${image.src})`;
+      document.body.style.backgroundSize = "cover";
+      document.body.style.backgroundPosition = "center";
+      document.body.style.backgroundRepeat = "no-repeat";
+    });
+    flag4.addEventListener ("mouseleave", () => {
+      document.body.style.backgroundImage = '';
+      document.body.style.backgroundColor = "#e3ccca";
+    });
+
+    flag5.addEventListener ("mouseenter", () => {
+      var image = flag5.querySelector (".Front img");
+      document.body.style.backgroundImage = `url(${image.src})`;
+      document.body.style.backgroundSize = "cover";
+      document.body.style.backgroundPosition = "center";
+      document.body.style.backgroundRepeat = "no-repeat";
+    });
+    flag5.addEventListener ("mouseleave", () => {
+      document.body.style.backgroundImage = '';
+      document.body.style.backgroundColor = "#e3ccca";
+    });
+
+    flag6.addEventListener ("mouseenter", () => {
+      var image = flag6.querySelector (".Front img");
+      document.body.style.backgroundImage = `url(${image.src})`;
+      document.body.style.backgroundSize = "cover";
+      document.body.style.backgroundPosition = "center";
+      document.body.style.backgroundRepeat = "no-repeat";
+    });
+    flag6.addEventListener ("mouseleave", () => {
+      document.body.style.backgroundImage = '';
+      document.body.style.backgroundColor = "#e3ccca";
+    });
+  </script>
+</body>
+</html>
